@@ -9,7 +9,7 @@ export function Logo() {
     <Link to="/" className="flex items-center gap-2 shrink-0">
       <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2B6BFF] to-[#0B4ED8] flex items-center justify-center font-extrabold text-white text-base shadow-md shadow-blue-200">UPM</span>
       <span className="leading-none">
-        <span className="block font-extrabold text-lg tracking-tight text-slate-900">SP <span className="text-[#0B4ED8]">TopUp</span></span>
+        <span className="block font-extrabold text-lg tracking-tight text-slate-900">UPM <span className="text-[#0B4ED8]">TopUp</span></span>
         <span className="block text-[11px] text-slate-500">প্রিমিয়াম গেমিং টপ-আপ</span>
       </span>
     </Link>
