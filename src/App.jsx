@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { AuthProvider } from './lib/auth.jsx'
-import { Header, Footer, FloatingSupport } from './components/Layout.jsx'
+import { Header, Footer, FloatingSupport, BottomNav } from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import { FreeFirePage, PubgPage, AllProductsPage } from './pages/Catalog.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
@@ -10,7 +10,7 @@ import AddMoney from './pages/AddMoney.jsx'
 import OrderSuccess from './pages/OrderSuccess.jsx'
 import Track from './pages/Track.jsx'
 import { Login, Register, Forgot, Profile, MyOrders } from './pages/AuthPages.jsx'
-import { Contact, Terms, Privacy, Refund, NotFound } from './pages/Info.jsx'
+import { Contact, Terms, Privacy, Refund, NotFound, Tutorial } from './pages/Info.jsx'
 import Admin from './pages/Admin.jsx'
 
 function ScrollToTop() {
@@ -24,7 +24,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-[#EEF4FA]">
+        <div className="min-h-screen flex flex-col bg-[#EEF4FA] pb-16 md:pb-0">
           <Header />
           <main className="flex-1 w-full max-w-[1240px] mx-auto px-3 sm:px-4 py-6">
             <Routes>
@@ -43,6 +43,7 @@ export default function App() {
               <Route path="/profile" element={<Profile />} />
               <Route path="/my-orders" element={<MyOrders />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/tutorial" element={<Tutorial />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/refund" element={<Refund />} />
@@ -51,6 +52,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <BottomNav />
           <FloatingSupport />
         </div>
       </BrowserRouter>
