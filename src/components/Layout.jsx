@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useAuth, adminLogout, isAdminLoggedIn } from '../lib/auth.jsx'
 import { getSettings, isDemoMode, latestOrdersForHome } from '../lib/store.js'
@@ -201,7 +201,7 @@ export function Footer() {
 export function FloatingSupport() {
   const [open, setOpen] = useState(false)
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-2">
+    <div className="fixed bottom-20 md:bottom-5 right-5 z-50 flex flex-col items-center gap-2">
       {open && (
         <div className="flex flex-col items-center gap-2">
           <Link to="/contact" aria-label="Telegram সাপোর্ট" className="w-12 h-12 rounded-full bg-[#229ED9] text-white flex items-center justify-center shadow-lg hover:scale-105 transition">
@@ -218,6 +218,48 @@ export function FloatingSupport() {
       </button>
       <span className="text-xs font-bold text-slate-700 bg-white/90 rounded-full px-2 py-0.5 shadow">Support</span>
     </div>
+  )
+}
+
+/* ---------- Mobile bottom nav (chapri style): fixed, mobile only ---------- */
+
+export function BottomNav() {
+  const { pathname } = useLocation()
+  const tabs = [
+    {
+      to: '/', label: 'Home', active: pathname === '/',
+ icon: (
+        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+      ),
+    },
+    {
+      to: '/tutorial', label: 'Tutorial', active: pathname === '/tutorial', icon: (
+        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+      ),
+    },
+    {
+      to: '/topup', label: 'TopUp', active: pathname === '/topup' || pathname === '/free-fire' || pathname === '/pubg' || pathname.startsWith('/product/'), icon: (
+        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5" /><path d="M7.5 11v3.5M5.8 12.8h3.4" /><circle cx="16" cy="11.3" r="0.4" fill="currentColor" stroke="none" /><circle cx="18.2" cy="14" r="0.4" fill="currentColor" stroke="none" /></svg>
+      ),
+    },
+    {
+      to: '/contact', label: 'Contact Us', active: pathname === '/contact', icon: (
+        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" /></svg>
+      ),
+    },
+  ]
+  return (
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-[0_-2px_12px_rgba(2,27,74,0.08)]" aria-label="মোবাইল মেনু">
+      <div className="grid grid-cols-4">
+        {tabs.map((t) => (
+          <Link key={t.to} to={t.to} className={`flex flex-col items-center justify-center gap-0.5 pt-2 pb-1.5 text-xs font-bold ${t.active ? 'text-[#0B4ED8]' : 'text-slate-500'}`}>
+            {t.icon}
+            <span>{t.label}</span>
+            <span className={`h-1 w-8 rounded-full ${t.active ? 'bg-[#0B4ED8]' : 'bg-transparent'}`} aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+    </nav>
   )
 }
 
