@@ -37,7 +37,7 @@ function CatalogPage({ game, title, sub, categories }) {
       {list.length === 0 ? (
         <div className="landing-card p-10 text-center text-slate-500 mt-4">এই ক্যাটাগরিতে কোনো প্যাকেজ পাওয়া যায়নি।</div>
       ) : (
-        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 mt-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 mt-4">
           {list.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       )}
@@ -62,7 +62,7 @@ export function AllProductsPage() {
       <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-slate-900">All Topup</h1>
       <p className="text-sm text-slate-500 mt-2">Free Fire ডায়মন্ড ও PUBG Mobile UC — সব প্যাকেজ এক জায়গায়। প্যাকেজে ক্লিক করলে দাম ও বিস্তারিত দেখা যাবে।</p>
       <p className="text-sm text-slate-500 mt-5">{products.length}টি প্যাকেজ পাওয়া গেছে</p>
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 mt-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 mt-4">
         {products.map((p) => <ProductCard key={p.id} product={p} />)}
       </div>
     </div>

@@ -169,6 +169,83 @@ export function Refund() {
   )
 }
 
+export function Tutorial() {
+  const s = getSettings()
+  useEffect(() => { document.title = `টিউটোরিয়াল | ${s.siteName}` }, [s.siteName])
+  const steps = [
+    ['১', 'প্যাকেজ বেছে নিন', 'হোম পেজ বা টপ আপ পেজ থেকে আপনার পছন্দের ডায়মন্ড বা UC প্যাকেজটি বেছে নিন। প্যাকেজের উপর ক্লিক করলেই দাম দেখা যাবে।'],
+    ['২', 'Player UID লিখুন', 'অর্ডার পেজে আপনার গেমের Player UID / Character ID আর মোবাইল নম্বরটি ঠিকভাবে লিখুন। UID ভুল হলে ডায়মন্ড অন্য অ্যাকাউন্টে চলে যেতে পারে — তাই জমা দেওয়ার আগে আরেকবার মিলিয়ে নিন।'],
+    ['৩', 'পেমেন্ট করুন', 'bKash বা Nagad অ্যাপ থেকে Send Money করে নির্ধারিত নম্বরে টাকা পাঠান, তারপর পাওয়া Transaction ID-টি অর্ডার ফর্মে লিখে জমা দিন। চাইলে ডেমো ওয়ালেট থেকেও পেমেন্ট করতে পারেন — নিচে দেখুন।'],
+    ['৪', 'ডেলিভারি পান', 'অ্যাডমিন আপনার পেমেন্ট যাচাই করলেই ডায়মন্ড বা UC আপনার গেম অ্যাকাউন্টে পাঠিয়ে দেওয়া হবে। অর্ডার আইডি দিয়ে ট্র্যাক পেজে যেকোনো সময় অবস্থা দেখতে পারেন।'],
+  ]
+  const faqs = [
+    { q: 'ভুল UID দিয়ে ফেলেছি, কী করব?', a: 'ডেলিভারি হওয়ার আগেই সাপোর্টে যোগাযোগ করুন — অর্ডার আইডি আর সঠিক UID-টি মেসেজে জানান। ডেলিভারি সম্পন্ন হয়ে গেলে ভুল অ্যাকাউন্ট থেকে ডায়মন্ড ফেরত আনা সম্ভব হয় না।' },
+    { q: 'ডেলিভারি পেতে কত সময় লাগে?', a: 'পেমেন্ট ভেরিফাই হলে সাধারণত কয়েক মিনিটের মধ্যেই ডেলিভারি হয়, তবে গেম সার্ভার বা ব্যস্ত সময়ের উপর নির্ভর করে কিছুটা বেশি সময় লাগতে পারে। নির্দিষ্ট সময়ের গ্যারান্টি দেওয়া যায় না।' },
+    { q: 'পেমেন্ট করেছি কিন্তু অর্ডার কনফার্ম হয়নি, কী করব?', a: 'প্রথমে ট্র্যাক পেজে অর্ডার আইডি দিয়ে অবস্থা দেখুন। পেমেন্ট ভেরিফিকেশন ম্যানুয়ালি হয় বলে কিছু সময় লাগতে পারে। এরপরও না হলে Transaction ID-সহ সাপোর্টে মেসেজ করুন।' },
+  ]
+  return (
+    <div>
+      <DemoBanner />
+      <div className="text-center">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">টিউটোরিয়াল</h1>
+        <p className="text-slate-500 mt-2 max-w-xl mx-auto">{s.siteName} থেকে প্রথমবার টপ আপ করছেন? নিচের ধাপগুলো অনুসরণ করলেই হবে — পাসওয়ার্ড কখনো লাগে না, শুধু UID দরকার।</p>
+      </div>
+
+      {/* ৪ ধাপে টপ আপ */}
+      <section className="mt-8">
+        <div className="section-centre"><h2>৪ ধাপে টপ আপ করুন</h2></div>
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          {steps.map(([n, t, d]) => (
+            <div key={n} className="landing-card p-5">
+              <span className="w-10 h-10 rounded-full bg-[#0B4ED8] flex items-center justify-center font-extrabold text-white">{n}</span>
+              <p className="font-bold text-slate-900 mt-3">{t}</p>
+              <p className="text-sm text-slate-500 mt-1">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* UID কোথায় পাবেন */}
+      <section className="mt-10">
+        <div className="section-centre"><h2>UID কোথায় পাবেন?</h2></div>
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          <div className="landing-card p-5">
+            <p className="font-bold text-slate-900">Free Fire UID</p>
+            <p className="text-sm text-slate-500 mt-2">গেমটি খুলে উপরে বাম কোণে আপনার প্রোফাইল ছবিতে চাপ দিন। প্রোফাইল পেজে আপনার নামের নিচে যে নম্বরটি দেখা যাবে, সেটাই আপনার Player UID — নম্বরটি কপি করে অর্ডার ফর্মে বসান।</p>
+          </div>
+          <div className="landing-card p-5">
+            <p className="font-bold text-slate-900">PUBG Character ID</p>
+            <p className="text-sm text-slate-500 mt-2">PUBG Mobile খুলে উপরে ডান কোণে আপনার প্রোফাইল ছবিতে চাপ দিন। প্রোফাইল পেজে নামের নিচে Character ID নম্বরটি পাবেন — সেটি কপি করে অর্ডার ফর্মে বসান।</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ডেমো ওয়ালেট নোট */}
+      <section className="mt-10">
+        <div className="rounded-xl bg-[#EAF2FA] border border-blue-200 p-5">
+          <h3 className="font-extrabold text-slate-900">ডেমো ওয়ালেট দিয়ে পেমেন্ট</h3>
+          <p className="text-sm text-slate-600 mt-1">প্রতিবার Send Money করার ঝামেলা এড়াতে ডেমো ওয়ালেটে আগে থেকে টাকা যোগ করে রাখতে পারেন। ওয়ালেটে টাকা যোগ করার অনুরোধ অ্যাডমিন অনুমোদন করলে ব্যালেন্স থেকে সরাসরি পেমেন্ট করা যায় — এতে অর্ডার দ্রুত হয়।</p>
+          <Link to="/add-money" className="btn-primary inline-flex mt-3 !py-2 text-sm">Add Money — ডেমো ওয়ালেট</Link>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mt-10">
+        <div className="section-centre"><h2>সাধারণ প্রশ্ন</h2></div>
+        <div className="grid sm:grid-cols-3 gap-4 mt-6">
+          {faqs.map((f) => (
+            <div key={f.q} className="landing-card p-5">
+              <p className="font-bold text-slate-900">{f.q}</p>
+              <p className="text-sm text-slate-500 mt-2">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <TrustStrip />
+    </div>
+  )
+}
+
 export function NotFound() {
   useEffect(() => { document.title = 'পেজ পাওয়া যায়নি | UPM TopUp' }, [])
   return (
